@@ -7,8 +7,7 @@ expenses = []
 
 @app.get("/")
 def home():
-    return {"message": "Expense Tracker Started!"}
-
+    return FileResponse("index.html") 
 @app.post("/add-expense")
 def add_expense(amount: int, reason: str):
     expenses.append({"amount": amount, "reason": reason})
